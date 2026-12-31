@@ -1,5 +1,11 @@
 
-let students = [];
+const STORAGE_KEY = "studentManagementRecords";
+
+let students = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+function saveStudents() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+}
 
 function addStudent() {
     const name = document.getElementById("studentName").value.trim();
@@ -17,12 +23,13 @@ function addStudent() {
     };
 
     students.push(student);
+    saveStudents();
 
     document.getElementById("studentName").value = "";
     document.getElementById("studentEmail").value = "";
 
     displayStudents();
-    alert("Student added successfully!");
+    alert("Student saved successfully!");
 }
 
 function displayStudents(studentData = students) {
@@ -70,8 +77,11 @@ function deleteStudent(id) {
         return student.id !== id;
     });
 
+    saveStudents();
     displayStudents();
     alert("Student deleted successfully!");
 }
+
+displayStudents();
 
 console.log("Student Management System Loaded Successfully!");
