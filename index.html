@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>SMS</h2>
+        <p>Dashboard</p>
+        <p>Students</p>
+        <p>Settings</p>
+    </div>
+
+    <div class="main">
+
+        <h1>Student Management System</h1>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>System Status</h3>
+                <h2>Active</h2>
+            </div>
+
+        </div>
+
+        <h2>Add New Student</h2>
+
+        <input type="text" id="studentName" placeholder="Student Name">
+
+        <input type="email" id="studentEmail" placeholder="Student Email">
+
+        <button onclick="addStudent()">Add Student</button>
+
+        <h2>Search Students</h2>
+
+        <input type="text" id="searchStudent"
+        placeholder="Search Student"
+        oninput="searchStudents()">
+
+        <h2>Student Records</h2>
+
+        <ul id="studentList"></ul>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
