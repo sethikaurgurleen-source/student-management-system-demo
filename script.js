@@ -11,25 +11,24 @@ function addStudent() {
     const name = document.getElementById("studentName").value.trim();
     const email = document.getElementById("studentEmail").value.trim();
 
-    if (name === "" || email === "") {
+    if (!name || !email) {
         alert("Please enter student name and email!");
         return;
     }
 
-    const student = {
+    students.push({
         id: Date.now(),
         name: name,
         email: email
-    };
+    });
 
-    students.push(student);
     saveStudents();
 
     document.getElementById("studentName").value = "";
     document.getElementById("studentEmail").value = "";
 
     displayStudents();
-    alert("Student saved successfully!");
+    alert("Student added successfully!");
 }
 
 function displayStudents(studentData = students) {
@@ -42,19 +41,55 @@ function displayStudents(studentData = students) {
         const info = document.createElement("span");
         info.textContent = student.name + " - " + student.email;
 
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+
+        editButton.onclick = function() {
+            editStudent(student.id);
+        };
+
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
 
-        deleteButton.addEventListener("click", function() {
+        deleteButton.onclick = function() {
             deleteStudent(student.id);
-        });
+        };
 
         li.appendChild(info);
+        li.appendChild(editButton);
         li.appendChild(deleteButton);
+
         studentList.appendChild(li);
     });
 
     document.getElementById("totalStudents").textContent = students.length;
+}
+
+function editStudent(id) {
+    const student = students.find(function(item) {
+        return item.id === id;
+    });
+
+    if (!student) return;
+
+    const newName = prompt("Enter updated student name:", student.name);
+    if (newName === null) return;
+
+    const newEmail = prompt("Enter updated student email:", student.email);
+    if (newEmail === null) return;
+
+    if (!newName.trim() || !newEmail.trim()) {
+        alert("Name and email cannot be empty!");
+        return;
+    }
+
+    student.name = newName.trim();
+    student.email = newEmail.trim();
+
+    saveStudents();
+    searchStudents();
+
+    alert("Student updated successfully!");
 }
 
 function searchStudents() {
@@ -78,7 +113,8 @@ function deleteStudent(id) {
     });
 
     saveStudents();
-    displayStudents();
+    searchStudents();
+
     alert("Student deleted successfully!");
 }
 
