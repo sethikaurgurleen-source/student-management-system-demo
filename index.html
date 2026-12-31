@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -34,17 +36,22 @@
 
         <h2>Add New Student</h2>
 
+        <input type="text" id="studentId" placeholder="Student ID">
         <input type="text" id="studentName" placeholder="Student Name">
-
         <input type="email" id="studentEmail" placeholder="Student Email">
+        <input type="tel" id="studentPhone" placeholder="Phone Number">
+        <input type="text" id="studentCourse" placeholder="Course">
 
         <button onclick="addStudent()">Add Student</button>
 
         <h2>Search Students</h2>
 
-        <input type="text" id="searchStudent"
-        placeholder="Search Student"
-        oninput="searchStudents()">
+        <input
+            type="text"
+            id="searchStudent"
+            placeholder="Search by name, ID or course"
+            oninput="searchStudents()"
+        >
 
         <h2>Student Records</h2>
 
