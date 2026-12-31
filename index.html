@@ -5,11 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Management System</title>
-
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-
 <body>
 
     <div class="sidebar">
@@ -24,7 +22,6 @@
         <h1>Student Management System</h1>
 
         <div class="dashboard">
-
             <div class="card">
                 <h3>Total Students</h3>
                 <h2 id="totalStudents">0</h2>
@@ -34,7 +31,6 @@
                 <h3>System Status</h3>
                 <h2>Active</h2>
             </div>
-
         </div>
 
         <h2>Add New Student</h2>
@@ -45,14 +41,14 @@
         <input type="tel" id="studentPhone" placeholder="Phone Number">
         <input type="text" id="studentCourse" placeholder="Course">
 
-        <button type="button" onclick="addStudent()">Add Student</button>
+        <button onclick="addStudent()">Add Student</button>
 
         <h2>Search Students</h2>
 
         <input
             type="text"
             id="searchStudent"
-            placeholder="Search by name, ID or course"
+            placeholder="Search Students"
             oninput="searchStudents()"
         >
 
@@ -70,7 +66,6 @@
                         <th>Actions</th>
                     </tr>
                 </thead>
-
                 <tbody id="studentTableBody"></tbody>
             </table>
         </div>
