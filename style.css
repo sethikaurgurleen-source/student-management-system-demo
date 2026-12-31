@@ -1,46 +1,149 @@
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f4f8;
-    text-align: center;
-    padding: 30px;
+* {
+    box-sizing: border-box;
 }
 
-h1 {
-    color: #243b64;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #172554;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 20px;
+}
+
+.sidebar h2 {
+    color: #60a5fa;
+    font-size: 26px;
+    margin-bottom: 35px;
+}
+
+.sidebar p {
+    padding: 14px;
+    margin: 8px 0;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar p:hover {
+    background: #1e40af;
+}
+
+.main {
+    margin-left: 230px;
+    padding: 35px;
+}
+
+.main h1 {
+    color: #172554;
+    margin-bottom: 30px;
 }
 
 .dashboard {
-    background-color: white;
-    padding: 20px;
-    margin: 20px auto;
-    width: 250px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #ccc;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    width: 230px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #2563eb;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.card h2 {
+    font-size: 28px;
+    color: #1d4ed8;
 }
 
 input {
-    padding: 12px;
-    margin: 8px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 13px;
+    margin: 8px 8px 8px 0;
+    width: 230px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
 }
 
 button {
-    padding: 10px 15px;
-    margin: 5px;
-    background-color: #2563eb;
+    padding: 12px 18px;
+    background: #2563eb;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 7px;
     cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1e40af;
 }
 
 li {
     background: white;
-    padding: 15px;
-    margin: 10px auto;
-    width: 300px;
+    padding: 16px;
+    margin: 12px 0;
     list-style: none;
-    border-radius: 8px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+li button {
+    background: #dc2626;
+}
+
+li button:hover {
+    background: #991b1b;
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .dashboard {
+        gap: 12px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    input {
+        width: 100%;
+    }
 }
