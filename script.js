@@ -1,56 +1,61 @@
-function displayStudents(studentData = students) {
-    const tableBody = document.getElementById("studentTableBody");
 
-    tableBody.innerHTML = "";
-
-    if (studentData.length === 0) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-
-        cell.colSpan = 6;
-        cell.textContent = "No student records found.";
-
-        row.appendChild(cell);
-        tableBody.appendChild(row);
+function exportStudents() {
+    if (students.length === 0) {
+        alert("No student records available to export!");
+        return;
     }
 
-    studentData.forEach(function(student) {
-        const row = document.createElement("tr");
+    const headers = [
+        "Student ID",
+        "Name",
+        "Email",
+        "Phone",
+        "Course"
+    ];
 
-        const details = [
+    function escapeCSV(value) {
+        let text = String(value ?? "");
+
+        if (/^\s*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return '"' + text.replace(/"/g, '""') + '"';
+    }
+
+    const rows = [headers];
+
+    students.forEach(function(student) {
+        rows.push([
             student.studentId,
             student.name,
             student.email,
             student.phone,
             student.course
-        ];
-
-        details.forEach(function(value) {
-            const cell = document.createElement("td");
-            cell.textContent = value || "";
-            row.appendChild(cell);
-        });
-
-        const actionCell = document.createElement("td");
-
-        const editButton = document.createElement("button");
-        editButton.textContent = "Edit";
-        editButton.onclick = function() {
-            editStudent(student.id);
-        };
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.onclick = function() {
-            deleteStudent(student.id);
-        };
-
-        actionCell.appendChild(editButton);
-        actionCell.appendChild(deleteButton);
-
-        row.appendChild(actionCell);
-        tableBody.appendChild(row);
+        ]);
     });
 
-    document.getElementById("totalStudents").textContent = students.length;
+    const csvContent =
+        "\uFEFF" +
+        rows.map(function(row) {
+            return row.map(escapeCSV).join(",");
+        }).join("\r\n");
+
+    const blob = new Blob([csvContent], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "student-records.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    alert("Student records exported successfully!");
 }
