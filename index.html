@@ -1,19 +1,81 @@
-<h2>Student Records</h2>
 
-<div class="table-container">
-    <table>
-        <thead>
-            <tr>
-                <th>Student ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Course</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
 
-        <tbody id="studentTableBody">
-        </tbody>
-    </table>
-</div>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>SMS</h2>
+        <p>Dashboard</p>
+        <p>Students</p>
+        <p>Settings</p>
+    </div>
+
+    <main class="main">
+
+        <h1>Student Management System</h1>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>System Status</h3>
+                <h2>Active</h2>
+            </div>
+
+        </div>
+
+        <h2>Add New Student</h2>
+
+        <input type="text" id="studentId" placeholder="Student ID">
+        <input type="text" id="studentName" placeholder="Student Name">
+        <input type="email" id="studentEmail" placeholder="Student Email">
+        <input type="tel" id="studentPhone" placeholder="Phone Number">
+        <input type="text" id="studentCourse" placeholder="Course">
+
+        <button type="button" onclick="addStudent()">Add Student</button>
+
+        <h2>Search Students</h2>
+
+        <input
+            type="text"
+            id="searchStudent"
+            placeholder="Search by name, ID or course"
+            oninput="searchStudents()"
+        >
+
+        <h2>Student Records</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTableBody"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+</body>
+</html>
