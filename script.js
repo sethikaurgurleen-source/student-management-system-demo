@@ -1,61 +1,58 @@
+function printStudents() {
+    const table = document.querySelector(".table-container table");
 
-function exportStudents() {
-    if (students.length === 0) {
-        alert("No student records available to export!");
+    if (!table) {
+        alert("Student table not found!");
         return;
     }
 
-    const headers = [
-        "Student ID",
-        "Name",
-        "Email",
-        "Phone",
-        "Course"
-    ];
+    const printWindow = window.open("", "_blank");
 
-    function escapeCSV(value) {
-        let text = String(value ?? "");
-
-        if (/^\s*[=+\-@]/.test(text)) {
-            text = "'" + text;
-        }
-
-        return '"' + text.replace(/"/g, '""') + '"';
+    if (!printWindow) {
+        alert("Please allow pop-ups to print records.");
+        return;
     }
 
-    const rows = [headers];
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Student Records</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 20px;
+                }
 
-    students.forEach(function(student) {
-        rows.push([
-            student.studentId,
-            student.name,
-            student.email,
-            student.phone,
-            student.course
-        ]);
-    });
+                h1 {
+                    text-align: center;
+                }
 
-    const csvContent =
-        "\uFEFF" +
-        rows.map(function(row) {
-            return row.map(escapeCSV).join(",");
-        }).join("\r\n");
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
 
-    const blob = new Blob([csvContent], {
-        type: "text/csv;charset=utf-8;"
-    });
+                th, td {
+                    border: 1px solid #333;
+                    padding: 10px;
+                    text-align: left;
+                }
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+                th {
+                    background: #eeeeee;
+                }
+            </style>
+        </head>
+        <body>
+            <h1>Student Management System</h1>
+            ${table.outerHTML}
+        </body>
+        </html>
+    `);
 
-    link.href = url;
-    link.download = "student-records.csv";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    URL.revokeObjectURL(url);
-
-    alert("Student records exported successfully!");
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.print();
+    printWindow.close();
 }
